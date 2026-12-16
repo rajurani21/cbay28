@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241329">
+<title>A Carnival for Chinni</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--gold:#f7d38d;--cream:#fff2df;--plum:#241329}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;color:var(--cream);background:var(--plum)}
+button{font:inherit}
+.world{
+ position:fixed;inset:0;overflow:hidden;
+ background:linear-gradient(180deg,#281a3b 0%,#69465c 48%,#d69b79 100%);
+}
+.moon{
+ position:absolute;top:8%;left:12%;width:95px;height:95px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff8df,#e9c995 70%,#b88b70);
+ box-shadow:0 0 65px #ffe6b977;
+ animation:moon 6s ease-in-out infinite alternate;
+}
+@keyframes moon{to{transform:translateY(-12px)}}
+.star{
+ position:absolute;width:4px;height:4px;border-radius:50%;
+ background:#fff3c8;box-shadow:0 0 10px #fff0b5;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.cloud{
+ position:absolute;width:190px;height:55px;border-radius:50px;
+ background:#ffe6d5;opacity:.12;filter:blur(3px);
+ animation:drift 35s linear infinite;
+}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud:before{width:85px;height:80px;left:25px;top:-40px}
+.cloud:after{width:100px;height:95px;right:20px;top:-48px}
+.cloud.a{top:28%;left:-220px}.cloud.b{top:15%;left:-250px;animation-delay:-17s;transform:scale(.7)}
+@keyframes drift{to{left:120%}}
+.garden{
+ position:absolute;bottom:0;left:0;width:100%;height:27%;
+ background:linear-gradient(180deg,#34413c,#172d2b);
+ clip-path:polygon(0 22%,12% 13%,24% 26%,37% 10%,50% 24%,65% 9%,78% 23%,90% 11%,100% 20%,100% 100%,0 100%);
+}
+.arch{
+ position:absolute;bottom:17%;left:50%;transform:translateX(-50%);
+ width:min(650px,90vw);height:46%;
+ border:15px solid #b88b63;border-bottom:0;
+ border-radius:50% 50% 0 0;
+ box-shadow:inset 0 0 35px #ffdc9a22,0 0 30px #e9bd8055;
+ opacity:.65;
+}
+.arch:before{
+ content:"";position:absolute;inset:15px 15px 0;
+ border:2px solid #f9d99e;border-bottom:0;border-radius:50% 50% 0 0;
+}
+.carousel{
+ position:absolute;z-index:2;left:50%;top:17%;
+ width:min(360px,72vw);aspect-ratio:1;
+ transform:translateX(-50%);
+ animation:float 5s ease-in-out infinite;
+}
+@keyframes float{50%{translate:0 -12px;rotate:1deg}}
+.roof{
+ position:absolute;top:0;left:50%;transform:translateX(-50%);
+ width:90%;height:44%;border-radius:50% 50% 8% 8%;
+ background:repeating-conic-gradient(from 0deg,#f5d18e 0 10deg,#8f5360 10deg 20deg);
+ clip-path:polygon(50% 0,100% 100%,0 100%);
+ filter:drop-shadow(0 8px 10px #170c20);
+}
+.roof:after{
+ content:"";position:absolute;top:48%;left:0;width:100%;height:9px;
+ background:#f8dda8;
+}
+.roof-tip{
+ position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+ width:13px;height:27px;background:#f9d99c;border-radius:50%;
+ box-shadow:0 0 16px #ffe5a8;
+}
+.carousel-top{
+ position:absolute;top:37%;left:50%;transform:translateX(-50%);
+ width:86%;height:14px;border-radius:50%;
+ background:linear-gradient(#ffe5b0,#a8794f);
+ box-shadow:0 0 18px #ffdc9a;
+}
+.carousel-base{
+ position:absolute;top:39%;left:50%;transform:translateX(-50%);
+ width:82%;height:54%;border-radius:0 0 50% 50%;
+ background:repeating-conic-gradient(from 0deg,#9a5260 0 15deg,#e6b778 15deg 30deg);
+ border:5px solid #f4d49b;
+ box-shadow:inset 0 0 25px #361c36,0 16px 35px #140b1b77;
+}
+.carousel-base:after{
+ content:"";position:absolute;inset:12px;border:2px solid #ffe2a5;
+ border-radius:0 0 50% 50%;
+}
+.pole{
+ position:absolute;top:43%;left:50%;height:44%;width:7px;
+ transform:translateX(-50%);background:linear-gradient(90deg,#a9794b,#ffe0a3,#956440);
+ z-index:3;
+}
+.horse{
+ position:absolute;z-index:4;top:47%;left:50%;
+ width:54px;height:57px;border-radius:45% 45% 35% 35%;
+ background:linear-gradient(120deg,#fff1d0,#c79a66);
+ box-shadow:inset -8px -6px 10px #76533d;
+ transform-origin:top center;
+}
+.horse:before{
+ content:"";position:absolute;width:20px;height:27px;left:17px;top:-18px;
+ background:#f3d4a1;border-radius:50% 50% 20% 20%;
+}
+.horse:after{
+ content:"";position:absolute;left:23px;top:20px;width:4px;height:4px;
+ border-radius:50%;background:#3c2630;box-shadow:10px 0 #3c2630;
+}
+.h1{margin-left:-125px;animation:horseUp 2s infinite alternate}
+.h2{margin-left:70px;animation:horseUp 2.4s infinite alternate-reverse}
+@keyframes horseUp{to{translate:0 -15px}}
+.swan{
+ position:absolute;z-index:3;bottom:18%;left:-100px;
+ font-size:50px;filter:drop-shadow(0 5px 8px #fff3c655);
+ animation:swanRide 19s linear infinite;
+}
+.swan.two{bottom:25%;animation-delay:-10s;scale:.65;opacity:.8}
+@keyframes swanRide{to{left:110%}}
+.lantern{
+ position:absolute;z-index:1;width:30px;height:43px;
+ border:2px solid #f8d99c;border-radius:45% 45% 40% 40%;
+ background:radial-gradient(circle,#fff3bc,#d98a55 70%);
+ box-shadow:0 0 25px #ffd78a99;
+ animation:lantern 4s ease-in-out infinite alternate;
+}
+.lantern:before{content:"";position:absolute;left:50%;top:-20px;height:20px;border-left:1px solid #e8c48f}
+.lantern.l1{top:35%;left:8%}.lantern.l2{top:40%;right:9%;animation-delay:-2s}
+@keyframes lantern{to{transform:translateY(-14px)}}
+.content{
+ position:absolute;z-index:5;inset:0;display:flex;
+ justify-content:center;align-items:center;padding:20px 15px 76px;
+}
+.panel{
+ display:none;width:min(650px,100%);max-height:100%;overflow:auto;
+ text-align:center;padding:clamp(20px,4vw,38px);
+ background:linear-gradient(145deg,#28182ee8,#40283be0);
+ border:1px solid #f5d59a55;border-radius:25px;
+ box-shadow:0 25px 90px #10091677,inset 0 1px #fff2;
+ backdrop-filter:blur(17px);
+ scrollbar-width:thin;scrollbar-color:#e4bd80 transparent;
+}
+.panel.active{display:block;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:700;margin-bottom:16px}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.05}
+h1{font-size:clamp(44px,9vw,76px)}
+h2{font-size:clamp(34px,7vw,53px);margin-bottom:15px}
+.gold{color:var(--gold)}
+.desc{max-width:490px;margin:17px auto 22px;line-height:1.8;color:#f0dfdc;font-size:14px}
+.quote{
+ max-width:510px;margin:13px auto;padding:20px;
+ border:1px solid #f2d19a55;border-radius:16px;
+ background:linear-gradient(130deg,#fff1e50d,#fff1e505);
+}
+.quote p{font-family:'Cormorant Garamond',serif;font-size:clamp(21px,4vw,28px);line-height:1.45}
+.quote small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-top:10px}
+.button{
+ border:0;border-radius:40px;padding:13px 23px;
+ background:linear-gradient(120deg,#ffe7b3,#d9a96c);
+ color:#392335;font-weight:700;cursor:pointer;transition:.25s;
+ box-shadow:0 9px 25px #edc17b33;
+}
+.button:hover{transform:translateY(-3px) scale(1.03)}
+.button.alt{background:#ffffff12;color:white;border:1px solid #ffffff44;box-shadow:none}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.years{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:20px auto}
+.year{border:1px solid #f5d59a66;background:#ffffff0c;border-radius:14px;padding:13px 22px}
+.year strong{display:block;font-size:26px;color:var(--gold)}
+.year span{font-size:9px;letter-spacing:2px}
+.line{height:1px;width:30px;background:var(--gold)}
+.countdown{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:24px 0}
+.time{
+ min-width:65px;padding:13px 10px;border-radius:13px;
+ background:#ffffff0d;border:1px solid #ffffff26;
+}
+.time strong{display:block;color:var(--gold);font-size:25px}
+.time span{font-size:9px;letter-spacing:2px;color:#e5d6cf}
+.gift{
+ position:relative;width:150px;height:125px;margin:30px auto 24px;
+ cursor:pointer;perspective:500px;
+}
+.gift-box{
+ position:absolute;bottom:0;width:150px;height:90px;
+ border-radius:7px;background:linear-gradient(100deg,#994c61,#d58b79,#8b435c);
+ box-shadow:inset -10px -8px 20px #4b253c66,0 15px 30px #130a1d55;
+}
+.gift-box:before{content:"";position:absolute;left:64px;top:0;width:22px;height:100%;background:#f5d79d}
+.gift-lid{
+ position:absolute;top:22px;left:-8px;width:166px;height:24px;
+ border-radius:6px;background:linear-gradient(90deg,#8e4057,#e0a27b,#95445b);
+ transition:transform .8s;
+ box-shadow:0 4px 8px #160b1c66;
+}
+.gift-lid:before{content:"";position:absolute;left:72px;width:22px;height:100%;background:#f5d79d}
+.gift-bow{
+ position:absolute;top:0;left:59px;width:34px;height:28px;
+ border:7px solid #f5d79d;border-radius:50% 50% 0 50%;transform:rotate(35deg);
+}
+.gift.open .gift-lid{transform:translateY(-55px) rotate(-13deg)}
+.gift.open .gift-bow{transform:translateY(-55px) rotate(35deg)}
+.gift-message{min-height:30px;color:var(--gold);font-size:14px}
+.footer{
+ position:absolute;z-index:10;bottom:12px;left:0;width:100%;
+ display:flex;justify-content:center;align-items:center;gap:12px;padding:0 12px;
+}
+.nav{
+ border:1px solid #ffffff55;background:#2a1c35dd;color:white;
+ border-radius:30px;padding:10px 17px;cursor:pointer;
+}
+.nav:disabled{opacity:.3;cursor:not-allowed}
+.bar{width:110px;height:3px;border-radius:5px;background:#ffffff33;overflow:hidden}
+.bar span{display:block;width:16.6%;height:100%;background:var(--gold);transition:.4s}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.particle{position:absolute;top:-30px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+@media(max-width:600px){
+ .moon{width:70px;height:70px;top:7%}
+ .carousel{top:10%;scale:.8}
+ .arch{bottom:14%;height:37%;border-width:9px}
+ .garden{height:23%}
+ .content{padding:12px 10px 70px}
+ .panel{padding:22px 15px;border-radius:19px}
+ .desc{font-size:13px}
+ .nav{font-size:12px;padding:10px 14px}
+}
+@media(max-height:650px){
+ .carousel{top:1%;scale:.58}
+ .content{padding-top:5px;padding-bottom:63px}
+ .panel{padding:15px;max-height:100%}
+ .desc{margin:10px auto}
+ .quote{padding:12px;margin:8px auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="world">
+ <div class="moon"></div>
+ <div class="cloud a"></div><div class="cloud b"></div>
+ <div class="arch"></div>
+ <div class="carousel">
+  <div class="roof"></div><div class="roof-tip"></div>
+  <div class="carousel-top"></div><div class="carousel-base"></div>
+  <div class="pole"></div>
+  <div class="horse h1"></div><div class="horse h2"></div>
+ </div>
+ <div class="lantern l1"></div><div class="lantern l2"></div>
+ <div class="swan">🦢</div><div class="swan two">🦢</div>
+ <div class="garden"></div>
+ <div class="particles" id="particles"></div>
+
+ <main class="content">
+  <section class="panel active" id="p0">
+   <div class="kicker">A NIGHT OF LITTLE WONDERS</div>
+   <h1>Welcome to<br><span class="gold">Chinni's Carnival</span></h1>
+   <p class="desc">A beautiful little world of lights, music, magic and birthday excitement has opened just for you.</p>
+   <button class="button" onclick="show(1)">Enter the carnival ✨</button>
+  </section>
+
+  <section class="panel" id="p1">
+   <div class="kicker">A FRIENDSHIP THROUGH THE YEARS</div>
+   <h2>From then<br><span class="gold">to now.</span></h2>
+   <p class="desc">Some connections become special through all the little things — the laughter, the unexpected moments and the memories that stay.</p>
+   <div class="years">
+    <div class="year"><strong>2017</strong><span>WHERE IT BEGAN</span></div>
+    <div class="line"></div>
+    <div class="year"><strong>2026</strong><span>STILL MAKING MEMORIES</span></div>
+   </div>
+   <div class="quote">
+    <p>“A good friendship makes even the simplest plans feel like something worth remembering.”</p>
+    <small>A LITTLE FRIENDSHIP THOUGHT</small>
+   </div>
+   <button class="button" onclick="show(2)">Next little wonder →</button>
+  </section>
+
+  <section class="panel" id="p2">
+   <div class="kicker">A NOTE FOR YOUR JOURNEY</div>
+   <h2>Keep your<br><span class="gold">spark alive.</span></h2>
+   <div class="quote">
+    <p>“Never measure your progress by somebody else's timeline. Your own little steps are taking you somewhere wonderful.”</p>
+    <small>KEEP BELIEVING IN YOURSELF</small>
+   </div>
+   <div class="quote">
+    <p>“May we always have the kind of friendship where silly jokes never get old and ordinary days turn into stories.”</p>
+    <small>MORE MOMENTS TO COME</small>
+   </div>
+   <button class="button" onclick="show(3)">See your birthday countdown ✨</button>
+  </section>
+
+  <section class="panel" id="p3">
+   <div class="kicker">THE BIG DAY IS APPROACHING</div>
+   <h2>One more step<br><span class="gold">towards 26 December.</span></h2>
+   <p class="desc">A new year of opportunities, surprises and wonderful moments is waiting for you.</p>
+   <div class="countdown">
+    <div class="time"><strong id="d">00</strong><span>DAYS</span></div>
+    <div class="time"><strong id="h">00</strong><span>HOURS</span></div>
+    <div class="time"><strong id="m">00</strong><span>MINUTES</span></div>
+    <div class="time"><strong id="s">00</strong><span>SECONDS</span></div>
+   </div>
+   <button class="button" onclick="show(4)">A little carnival gift 🎁</button>
+  </section>
+
+  <section class="panel" id="p4">
+   <div class="kicker">A MYSTERY BOX FOR CHINNI</div>
+   <h2>What could<br><span class="gold">be inside?</span></h2>
+   <p class="desc">Every carnival has a little surprise. Tap the gift to reveal yours!</p>
+   <div class="gift" id="gift" onclick="openGift()">
+    <div class="gift-lid"></div><div class="gift-bow"></div>
+    <div class="gift-box"></div>
+   </div>
+   <p class="gift-message" id="giftMessage">A little surprise is waiting...</p>
+   <button class="button" onclick="show(5)">Continue →</button>
+  </section>
+
+  <section class="panel" id="p5">
+   <div class="kicker">UNTIL THE NEXT SURPRISE</div>
+   <h2>Keep the<br><span class="gold">celebration going!</span></h2>
+   <p class="desc">May this season bring you fresh adventures, delightful surprises and plenty of moments that make you smile.</p>
+   <div class="quote">
+    <p>“The nicest friendships make room for each other's dreams, celebrate each other's wins and never run out of things to laugh about.”</p>
+    <small>ONE MORE REASON TO CELEBRATE</small>
+   </div>
+   <div class="actions">
+    <button class="button" onclick="confetti(130)">Carnival celebration 🎉</button>
+    <button class="button alt" onclick="show(0)">Visit again ↺</button>
+   </div>
+   <p style="color:var(--gold);font-size:12px;margin-top:19px;letter-spacing:2px">A LITTLE SURPRISE FROM NANI ♡</p>
+  </section>
+ </main>
+
+ <div class="footer">
+  <button class="nav" id="back" onclick="show(index-1)" disabled>← Back</button>
+  <div class="bar"><span id="fill"></span></div>
+  <button class="nav" id="next" onclick="show(index+1)">Next →</button>
+ </div>
+</div>
+
+<script>
+let index=0;
+const total=6;
+
+function show(n){
+ if(n<0||n>=total)return;
+ document.querySelectorAll('.panel').forEach(el=>el.classList.remove('active'));
+ const panel=document.getElementById('p'+n);
+ if(!panel)return;
+ panel.classList.add('active');
+ index=n;
+ document.getElementById('back').disabled=index===0;
+ document.getElementById('next').disabled=index===total-1;
+ document.getElementById('next').style.display=index===total-1?'none':'inline-block';
+ document.getElementById('fill').style.width=((index+1)/total*100)+'%';
+}
+
+function openGift(){
+ const gift=document.getElementById('gift');
+ if(gift.classList.contains('open'))return;
+ gift.classList.add('open');
+ document.getElementById('giftMessage').textContent=
+  'Surprise! May your days be sprinkled with laughter, little adventures and happy discoveries! ✨';
+ confetti(55);
+}
+
+function confetti(count=90){
+ const layer=document.getElementById('particles');
+ const icons=['✨','🎊','⭐','🌸','🎈','💫','🎉'];
+ for(let i=0;i<count;i++){
+  const item=document.createElement('span');
+  item.className='particle';
+  item.textContent=icons[Math.floor(Math.random()*icons.length)];
+  item.style.left=Math.random()*100+'%';
+  item.style.fontSize=(13+Math.random()*18)+'px';
+  item.style.animationDuration=(3+Math.random()*4)+'s';
+  item.style.animationDelay=(Math.random()*.8)+'s';
+  layer.appendChild(item);
+  setTimeout(()=>item.remove(),8000);
+ }
+}
+
+function countdown(){
+ const target=new Date('2026-12-26T00:00:00+05:30').getTime();
+ const diff=target-Date.now();
+ if(diff<=0){
+  ['d','h','m','s'].forEach(id=>document.getElementById(id).textContent='00');
+  document.querySelector('#p3 h2').innerHTML='YOUR SPECIAL<br><span class="gold">DAY IS HERE!</span>';
+  return;
+ }
+ const values=[
+  Math.floor(diff/86400000),
+  Math.floor(diff%86400000/3600000),
+  Math.floor(diff%3600000/60000),
+  Math.floor(diff%60000/1000)
+ ];
+ ['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));
+}
+setInterval(countdown,1000);
+countdown();
+
+const world=document.querySelector('.world');
+for(let i=0;i<40;i++){
+ const star=document.createElement('i');
+ star.className='star';
+ star.style.left=Math.random()*100+'%';
+ star.style.top=Math.random()*65+'%';
+ star.style.animationDelay=Math.random()*3+'s';
+ star.style.opacity=.2+Math.random()*.8;
+ world.appendChild(star);
+}
+</script>
+</body>
+</html>
